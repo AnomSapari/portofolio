@@ -44,11 +44,11 @@ export default function AboutAndFooter() {
 
       {/* SECTION FOOTER */}
       <footer style={{ padding: "3rem 2rem", background: "var(--bg)", borderTop: "1px solid rgba(255,255,255,0.05)", textAlign: "center" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
+        <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }} className="about-footer-inner">
           <p style={{ fontSize: "0.85rem", color: "#64748B" }}>
             © {new Date().getFullYear()} anomsapari.dev. Dikembangkan secara mandiri dengan Next.js.
           </p>
-          <div style={{ display: "flex", gap: "1.5rem" }}>
+          <div style={{ display: "flex", gap: "1.5rem" }} className="about-footer-links">
             <a href="https://github.com/AnomSapari" target="_blank" rel="noopener noreferrer" className="nav-link-item" style={{ fontSize: "0.85rem", textDecoration: "none" }}>GitHub</a>
             <a href={whatsappHref("Halo Kak, saya baru saja melihat portofolio website Anda. Saya tertarik untuk konsultasi / tanya-tanya mengenai pembuatan website sesuai kebutuhan saya.")} target="_blank" rel="noopener noreferrer" className="nav-link-item" style={{ fontSize: "0.85rem", textDecoration: "none" }}>WhatsApp</a>
           </div>

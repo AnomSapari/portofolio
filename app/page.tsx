@@ -27,7 +27,7 @@ export default async function Home() {
           margin: "0 auto", 
           padding: "18px 24px",
           justifyContent: "space-between"
-        }}>
+        }} className="home-nav-inner">
           <a href="#" style={{
             fontFamily: "var(--font-syne, sans-serif)", 
             fontWeight: 800, 
@@ -39,7 +39,7 @@ export default async function Home() {
             anomsapari<span style={{ color: "var(--accent)" }}>.dev</span>
           </a>
           
-          <div style={{ display: "flex", alignItems: "center", gap: "28px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "28px" }} className="home-nav-actions">
             <ul style={{ display: "flex", gap: "28px", listStyle: "none" }} className="nav-links-desktop">
               <li><a href="#portfolio" className="nav-link-item">Karya</a></li>
               <li><a href="#services" className="nav-link-item">Layanan</a></li>
@@ -68,7 +68,7 @@ export default async function Home() {
       </nav>
 
       <section className="hero" style={{ padding: "90px 0 70px" }}>
-        <div style={{ maxWidth: "960px", margin: "0 auto", padding: "0 24px" }}>
+        <div style={{ maxWidth: "960px", margin: "0 auto", padding: "0 24px" }} className="hero-content">
           
           <div className="badge">
             <span className="badge-dot" />
@@ -90,7 +90,7 @@ export default async function Home() {
             Ceritakan kebutuhan Anda; kita bisa bahas idenya dan cari bentuk yang pas bersama.
           </p>
           
-          <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+          <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }} className="hero-actions">
             <a href="#portfolio" className="btn-primary">
               Lihat karya saya
             </a>
