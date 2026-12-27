@@ -1,261 +1,248 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type KeyboardEvent } from "react";
+import {
+  checkAdminSession,
+  loginAdmin,
+  logoutAdmin,
+  saveProject,
+  type Project,
+  type ProjectStatus,
+} from "@/app/admin-actions";
+import { whatsappHref } from "@/lib/whatsapp";
 
-const projects = [
-  {
-    name: "DocuForge — Generator Dokumen",
-    desc: "Aplikasi web modern untuk membuat, mengelola, dan menempa dokumen digital secara instan dengan efisiensi tinggi.",
-    url: "https://vercel.app",
-    status: "live",
-    category: "Tools",
-    emoji: "🛠️",
-    color: "linear-gradient(135deg, #1e293b, #0f172a)",
-    tags: ["Next.js", "TypeScript", "Document Engine"],
-    imageUrl: "/docuforge.png",
-  },
-  {
-    name: "CV Builder Modern — Contoh CV",
-    desc: "Platform pembuatan Curriculum Vitae (CV) online cepat dan responsif. Template modern standar HRD untuk lamaran kerja.",
-    url: "https://vercel.app",
-    status: "live",
-    category: "Portfolio",
-    emoji: "📄",
-    color: "linear-gradient(135deg, #311042, #180521)",
-    tags: ["React", "CV Generator", "Responsive UI"],
-    imageUrl: "/contohcv.png",
-  },
-  {
-    name: "UMKMku — Platform UMKM",
-    desc: "Platform pemesanan mandiri multi-tenant untuk gerobak & warung UMKM Indonesia. Sistem otomasi dapur real-time.",
-    url: "https://vercel.app",
-    status: "wip",
-    category: "Marketing",
-    emoji: "🍜",
-    color: "linear-gradient(135deg, #0a1628, #1a3a6e)",
-    tags: ["HTML", "Marketing", "UMKM", "Multi-tenant"],
-    imageUrl: "/umkm.png",
-  },
-  {
-    name: "PesanDulu — SaaS Kuliner",
-    desc: "Platform pemesanan mandiri multi-tenant untuk gerobak & warung UMKM Indonesia. Sistem otomasi dapur real-time.",
-    url: "https://vercel.app",
-    status: "wip",
-    category: "SaaS",
-    emoji: "🍜",
-    color: "linear-gradient(135deg, #0a1628, #1a3a6e)",
-    tags: ["Next.js", "SaaS", "Multi-tenant", "UMKM"],
-    imageUrl: "/pesandulu.png",
-  },
-  {
-    name: "Aksesoris Diklatma",
-    desc: "Toko online supplier aksesoris instansi & diklat: badge holder, lanyard, pakaian dinas. 26+ produk aktif, filter & sortir.",
-    url: "https://vercel.app",
-    status: "live",
-    category: "E-Commerce",
-    emoji: "🏅",
-    color: "linear-gradient(135deg, #1a0a28, #4a1a6e)",
-    tags: ["Next.js", "E-Commerce", "WhatsApp", "Filter Produk"],
-    imageUrl: "/aksesorisma.png",
-  },
-  {
-    name: "CoolCare AC — Jasa Service",
-    desc: "Website booking service AC dengan tracking order real-time, integrasi WhatsApp, dan halaman login teknisi. SEO lengkap.",
-    url: "https://vercel.app",
-    status: "live",
-    category: "Booking",
-    emoji: "❄️",
-    color: "linear-gradient(135deg, #1e1a0a, #5a4a10)",
-    tags: ["Next.js", "Booking", "Tracking", "SEO"],
-    imageUrl: "/coolcareac.png",
-  },
-  {
-    name: "OmniAC Power — Marketplace",
-    desc: "Platform marketplace teknisi AC: customer order, teknisi terima pekerjaan, sistem komisi. Model bisnis marketplace.",
-    url: "https://vercel.app",
-    status: "live",
-    category: "Booking",
-    emoji: "⚡",
-    color: "linear-gradient(135deg, #0a1e28, #0a3d5c)",
-    tags: ["Next.js", "Marketplace", "Teknisi", "B2B"],
-    imageUrl: "/omniac.png",
-  },
-  {
-    name: "CV Builder — Pembuat CV Online",
-    desc: "Aplikasi React untuk membuat CV profesional secara online. Template modern, export siap kirim lamaran kerja.",
-    url: "https://vercel.app",
-    status: "wip",
-    category: "Tools",
-    emoji: "📄",
-    color: "linear-gradient(135deg, #1e0a0a, #5c1a1a)",
-    tags: ["React", "CV Builder", "Export PDF", "Tools"],
-    imageUrl: "/buildercv.png",
-  },
-  {
-    name: "NaikKelas UMKM",
-    desc: "Landing page & strategi WhatsApp marketing untuk UMKM. Funnel: konten → landing page → closing. Fokus konversi.",
-    url: "https://netlify.app",
-    status: "live",
-    category: "Marketing",
-    emoji: "📈",
-    color: "linear-gradient(135deg, #0a1414, #1a4040)",
-    tags: ["HTML", "Marketing", "UMKM", "WhatsApp Funnel"],
-    imageUrl: "/naikkelasumkm.png",
-  },
-  {
-    name: "CuanRepur — Portfolio & Jasa",
-    desc: "Website portfolio & jasa web developer. Menampilkan project, layanan, dan penawaran harga mulai Rp 300rb.",
-    url: "https://netlify.app",
-    status: "live",
-    category: "Portfolio",
-    emoji: "💼",
-    color: "linear-gradient(135deg, #0f0f0f, #2a2a2a)",
-    tags: ["HTML/CSS", "Portfolio", "Jasa Web", "SEO"],
-    imageUrl: "/cuanrepur.png",
-  },
-  {
-    name: "Belajar Ceria — Edukasi Anak",
-    desc: "Platform belajar online anak-anak dengan konten ceria dan interaktif. Desain ramah anak, navigasi sederhana.",
-    url: "https://vercel.app",
-    status: "wip",
-    category: "Edukasi",
-    emoji: "📚",
-    color: "linear-gradient(135deg, #0a1e14, #0f4d30)",
-    tags: ["Next.js", "Edukasi", "Kids Platform", "Interactive"],
-    imageUrl: "/belajar-ceria.png",
-  },
+const tabs: { id: ProjectStatus; label: string }[] = [
+  { id: "live", label: "Sudah Berjalan (Live)" },
+  { id: "development", label: "Sedang Dikembangkan" },
 ];
 
-const categories = ["Semua", "SaaS", "E-Commerce", "Booking", "Marketplace", "Tools", "Marketing", "Portfolio", "Edukasi"];
+const emptyDraft: Omit<Project, "id"> & { id?: string } = {
+  name: "",
+  description: "",
+  status: "live",
+  mark: "",
+  accent: "#38bdf8",
+  website: "",
+  repository: "",
+  image: "",
+};
 
-export default function Portfolio() {
-  const [activeFilter, setActiveFilter] = useState("Semua");
+const projectMessage = (name: string) =>
+  `Halo Kak, saya baru saja melihat portofolio website Anda. Saya tertarik bertanya tentang proyek ${name} dan konsultasi pembuatan website sesuai kebutuhan saya.`;
 
-  const filtered = activeFilter === "Semua"
-    ? projects
-    : projects.filter((p) => p.category === activeFilter);
+export default function Portfolio({ initialProjects }: { initialProjects: Project[] }) {
+  const [projects, setProjects] = useState(initialProjects);
+  const [activeTab, setActiveTab] = useState<ProjectStatus>("live");
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [message, setMessage] = useState("");
+  const [notice, setNotice] = useState("");
+  const [draft, setDraft] = useState(emptyDraft);
+  const [isSaving, setIsSaving] = useState(false);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const loginDialog = useRef<HTMLDialogElement>(null);
+  const projectDialog = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    checkAdminSession().then(setIsAdmin).catch(() => setIsAdmin(false));
+  }, []);
+
+  function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, currentIndex: number) {
+    let nextIndex: number;
+    switch (event.key) {
+      case "ArrowRight": nextIndex = (currentIndex + 1) % tabs.length; break;
+      case "ArrowLeft": nextIndex = (currentIndex - 1 + tabs.length) % tabs.length; break;
+      case "Home": nextIndex = 0; break;
+      case "End": nextIndex = tabs.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    setActiveTab(tabs[nextIndex].id);
+    tabRefs.current[nextIndex]?.focus();
+  }
+
+  async function handleLogin(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setMessage("");
+    const result = await loginAdmin(new FormData(event.currentTarget));
+    if (result.ok) {
+      setIsAdmin(true);
+      loginDialog.current?.close();
+      setMessage("");
+    } else {
+      setMessage(result.message);
+    }
+  }
+
+  function openEditor(project?: Project) {
+    setDraft(project ? { ...project, image: project.image || "" } : { ...emptyDraft });
+    setMessage("");
+    projectDialog.current?.showModal();
+  }
+
+  async function handleImageChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.currentTarget.files?.[0];
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setMessage("Pilih file JPG, PNG, atau WebP.");
+      event.currentTarget.value = "";
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      setMessage("Ukuran foto maksimal 2 MB.");
+      event.currentTarget.value = "";
+      return;
+    }
+    const dataUrl = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("File tidak terbaca."));
+      reader.onerror = () => reject(new Error("File tidak terbaca."));
+      reader.readAsDataURL(file);
+    }).catch((error: Error) => {
+      setMessage(error.message);
+      return "";
+    });
+    if (dataUrl) {
+      setDraft((current) => ({ ...current, image: dataUrl }));
+      setMessage("");
+    }
+  }
+
+  async function handleSave(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setMessage("");
+    setIsSaving(true);
+    try {
+      const result = await saveProject(JSON.stringify(draft));
+      if (!result.ok) {
+        setMessage(result.message);
+        return;
+      }
+      setProjects((current) => {
+        const index = current.findIndex((project) => project.id === result.project.id);
+        return index < 0
+          ? [...current, result.project]
+          : current.map((project, itemIndex) => itemIndex === index ? result.project : project);
+      });
+      setActiveTab(result.project.status);
+      setNotice(result.storage === "export-only"
+        ? "Perubahan tampil selama sesi ini. Unduh JSON untuk menyimpannya ke repositori."
+        : "Proyek tersimpan di data/projects.json.");
+      projectDialog.current?.close();
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
+  function exportProjects() {
+    const blob = new Blob([`${JSON.stringify(projects, null, 2)}\n`], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "projects.json";
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function handleLogout() {
+    await logoutAdmin();
+    setIsAdmin(false);
+    setMessage("Mode kelola sudah ditutup.");
+  }
 
   return (
-    <section id="portfolio" style={{ padding: "6rem 2rem", background: "var(--bg)" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        
-        {/* Header */}
-        <div style={{ marginBottom: "3rem" }}>
-          <div style={{
-            display: "inline-flex", alignItems: "center", gap: "0.5rem",
-            fontSize: "0.72rem", fontWeight: 700,
-            textTransform: "uppercase", letterSpacing: "0.1em",
-            color: "#00D4FF", marginBottom: "0.75rem",
-          }}>
-            <span style={{ width: 20, height: 1, background: "#00D4FF", display: "inline-block" }} />
-            Portfolio
+    <section id="portfolio" className="portfolio-section">
+      <div className="portfolio-container">
+        <header className="portfolio-header">
+          <span className="portfolio-eyebrow"><span aria-hidden="true" />Portofolio</span>
+          <h2>Karya nyata, <span className="gradient-text">terus bertambah</span></h2>
+          <p>Beberapa proyek sudah bisa dikunjungi, sebagian lain masih saya kembangkan. Tiap proyek dibuat untuk kebutuhan yang berbeda.</p>
+        </header>
+
+        <div className="portfolio-toolbar">
+          <div className="portfolio-tabs" role="tablist" aria-label="Filter status proyek">
+            {tabs.map((tab, index) => (
+              <button
+                key={tab.id}
+                ref={(element) => { tabRefs.current[index] = element; }}
+                id={`portfolio-tab-${tab.id}`}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === tab.id}
+                aria-controls={`portfolio-panel-${tab.id}`}
+                tabIndex={activeTab === tab.id ? 0 : -1}
+                className="portfolio-tab"
+                onClick={() => setActiveTab(tab.id)}
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
+              >{tab.label}<span className="portfolio-tab-count">{projects.filter((project) => project.status === tab.id).length}</span></button>
+            ))}
           </div>
-          <h2 style={{
-            fontFamily: "var(--font-syne)",
-            fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)",
-            fontWeight: 800, letterSpacing: "-0.02em",
-            lineHeight: 1.2, marginBottom: "0.75rem",
-          }}>
-            11 Project <span className="gradient-text">Real yang Sudah Live</span>
-          </h2>
-          <p style={{ color: "#94A3B8", fontSize: "1rem", maxWidth: 520, lineHeight: 1.7 }}>
-            Semua project nyata — dari SaaS, e-commerce, marketplace teknisi, hingga platform UMKM. Klik kartu untuk melihat langsung.
-          </p>
+          {isAdmin && <div className="admin-actions"><button className="admin-add-button" type="button" onClick={() => openEditor()}>+ Tambah Project Baru</button><button className="admin-export-button" type="button" onClick={exportProjects}>Unduh JSON</button><button className="admin-export-button" type="button" onClick={handleLogout}>Keluar</button></div>}
         </div>
 
-        {/* Filter chips */}
-        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "2.5rem" }}>
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveFilter(cat)}
-              style={{
-                padding: "0.35rem 1rem",
-                borderRadius: "100px",
-                fontSize: "0.8rem",
-                fontWeight: 600,
-                cursor: "pointer",
-                transition: "all 0.2s",
-                border: activeFilter === cat ? "1px solid #00D4FF" : "1px solid rgba(255,255,255,0.08)",
-                background: activeFilter === cat ? "rgba(0,212,255,0.15)" : "rgba(255,255,255,0.04)",
-                color: activeFilter === cat ? "#00D4FF" : "#94A3B8",
-              }}
-            >
-              {cat}
-            </button>
-          ))}
+        {tabs.map((tab) => (
+          <div key={tab.id} id={`portfolio-panel-${tab.id}`} role="tabpanel" aria-labelledby={`portfolio-tab-${tab.id}`} tabIndex={0} hidden={activeTab !== tab.id} className="portfolio-panel">
+            <div className="project-grid">
+              {projects.filter((project) => project.status === tab.id).map((project) => (
+                <article className="project-card" key={project.id}>
+                  <div className="project-image-wrap">
+                    <Image src={project.image || "/project-placeholder.svg"} alt={`Screenshot landing page ${project.name}`} fill sizes="(max-width: 620px) 100vw, (max-width: 900px) 50vw, 33vw" unoptimized />
+                    <span className={`project-status project-status-${project.status}`}><span aria-hidden="true" />{project.status === "live" ? "Sudah Berjalan" : "Sedang Dikembangkan"}</span>
+                  </div>
+                  <div className="project-card-body">
+                    <div className="project-card-heading">
+                      <div className="project-mark" aria-hidden="true" style={{ color: project.accent, background: `linear-gradient(145deg, ${project.accent}30, rgba(255,255,255,0.03))` }}>{project.mark}</div>
+                      {isAdmin && <button className="project-edit-button" type="button" onClick={() => openEditor(project)}>Edit Link &amp; Foto</button>}
+                    </div>
+                    <h3>{project.name}</h3>
+                    <p className="project-description">{project.description}</p>
+                    <div className="project-actions">
+                      {project.status === "live" && project.website ? (
+                        <a className="project-action project-action-primary" href={project.website} aria-label={`Kunjungi website ${project.name} (tab baru)`} target="_blank" rel="noopener noreferrer">Website <span aria-hidden="true">↗</span></a>
+                      ) : (
+                        <span className="project-links-pending">{project.status === "live" ? "Segera Hadir" : "Dalam Pengembangan"}</span>
+                      )}
+                      {project.repository && <a className="project-action project-action-secondary" href={project.repository} aria-label={`Lihat GitHub ${project.name} (tab baru)`} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>}
+                      <a className="project-action project-action-chat" href={whatsappHref(projectMessage(project.name))} target="_blank" rel="noopener noreferrer">Tanya demo via WhatsApp</a>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+
+        <div className="portfolio-admin-footer">
+          <span role="status">{isAdmin ? `Mode kelola aktif. ${notice}` : message}</span>
+          {!isAdmin && <button type="button" className="admin-login-trigger" onClick={() => { setMessage(""); loginDialog.current?.showModal(); }}><span aria-hidden="true">🔒</span> Mode Kelola</button>}
         </div>
-
-        {/* Grid Card Project */}
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
-          gap: "1.25rem",
-        }}>
-          {filtered.map((p) => (
-            <a
-              key={p.name}
-              href={p.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card-hover"
-              style={{
-                background: "var(--bg3)",
-                border: "1px solid rgba(255,255,255,0.08)",
-                borderRadius: "16px",
-                overflow: "hidden",
-                textDecoration: "none",
-                color: "inherit",
-                display: "block",
-              }}
-            >
-              {/* Thumbnail Area */}
-              <div style={{ height: 180, position: "relative", overflow: "hidden", background: p.color }}>
-                <img 
-                  src={p.imageUrl} 
-                  alt={p.name}
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                    display: "block",
-                    opacity: 0.85
-                  }}
-                />
-                
-                {/* Status badge */}
-                <span style={{
-                  position: "absolute", top: 12, right: 12,
-                  fontSize: "0.65rem", fontWeight: 700,
-                  padding: "0.22rem 0.6rem",
-                  borderRadius: "100px",
-                  backdropFilter: "blur(8px)",
-                  background: p.status === "live" ? "rgba(52,211,153,0.85)" : "rgba(251,191,36,0.85)",
-                  color: "#000",
-                }}>
-                  {p.status === "live" ? "✅ Live" : "🔧 Progress"}
-                </span>
-
-                               {/* Tags Area */}
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
-                  {p.tags.map((tag) => (
-                    <span key={tag} style={{
-                      fontSize: "0.68rem", fontWeight: 600,
-                      background: "rgba(255,255,255,0.03)",
-                      border: "1px solid rgba(255,255,255,0.08)",
-                      color: "#94A3B8", padding: "0.15rem 0.5rem", borderRadius: "4px"
-                    }}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </a>
-          ))}
-        </div>
-
       </div>
+
+      <dialog className="admin-dialog admin-login-dialog" ref={loginDialog} aria-labelledby="admin-login-title" onClose={() => setMessage("")}>
+        <div className="admin-dialog-heading"><div><span className="admin-dialog-eyebrow">Area terbatas</span><h1 id="admin-login-title">Masuk Mode Kelola</h1></div><button className="dialog-close" type="button" aria-label="Tutup" onClick={() => loginDialog.current?.close()}>×</button></div>
+        <p className="admin-dialog-copy">Masukkan password admin. Verifikasi dilakukan di server.</p>
+        <form className="admin-form" onSubmit={handleLogin}>
+          <label htmlFor="admin-password">Password admin</label>
+          <input id="admin-password" name="password" type="password" autoComplete="current-password" required maxLength={256} autoFocus />
+          {message && <p className="admin-form-message" role="alert">{message}</p>}
+          <button className="admin-add-button" type="submit">Masuk</button>
+        </form>
+      </dialog>
+
+      <dialog className="admin-dialog" ref={projectDialog} aria-labelledby="project-dialog-title" onClose={() => setMessage("")}>
+        <div className="admin-dialog-heading"><div><span className="admin-dialog-eyebrow">Data portofolio</span><h1 id="project-dialog-title">{draft.id ? "Edit proyek" : "Tambah proyek"}</h1></div><button className="dialog-close" type="button" aria-label="Tutup" onClick={() => projectDialog.current?.close()}>×</button></div>
+        <form className="admin-form" onSubmit={handleSave}>
+          <label htmlFor="project-name">Judul proyek</label><input id="project-name" value={draft.name} maxLength={80} required autoFocus onChange={(event) => setDraft({ ...draft, name: event.target.value })} />
+          <label htmlFor="project-description">Deskripsi</label><textarea id="project-description" value={draft.description} maxLength={600} rows={4} required onChange={(event) => setDraft({ ...draft, description: event.target.value })} />
+          <label htmlFor="project-status">Status</label><select id="project-status" value={draft.status} onChange={(event) => setDraft({ ...draft, status: event.target.value as ProjectStatus })}><option value="live">Live</option><option value="development">Dalam Pengembangan</option></select>
+          <label htmlFor="project-website">URL website (opsional, wajib https://)</label><input id="project-website" type="url" inputMode="url" placeholder="https://contoh.com" value={draft.website || ""} onChange={(event) => setDraft({ ...draft, website: event.target.value })} />
+          <label htmlFor="project-repository">URL GitHub (opsional, wajib https://)</label><input id="project-repository" type="url" inputMode="url" placeholder="https://github.com/..." value={draft.repository || ""} onChange={(event) => setDraft({ ...draft, repository: event.target.value })} />
+          <label htmlFor="project-image">Screenshot landing page (JPG, PNG, WebP; maksimal 2 MB)</label><input id="project-image" type="file" accept="image/jpeg,image/png,image/webp" onChange={handleImageChange} />
+          {draft.image && <div className="admin-image-preview"><Image src={draft.image} alt="Pratinjau screenshot proyek" fill sizes="(max-width: 600px) 100vw, 500px" unoptimized /><button type="button" onClick={() => setDraft({ ...draft, image: "" })}>Hapus foto</button></div>}
+          {message && <p className="admin-form-message" role="alert">{message}</p>}
+          <div className="admin-form-actions"><button className="admin-export-button" type="button" onClick={() => projectDialog.current?.close()}>Batal</button><button className="admin-add-button" type="submit" disabled={isSaving}>{isSaving ? "Menyimpan…" : "Simpan proyek"}</button></div>
+        </form>
+      </dialog>
     </section>
   );
 }
- 

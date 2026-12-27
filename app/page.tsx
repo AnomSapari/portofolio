@@ -2,13 +2,15 @@ import Services from "@/components/Services";
 import Pricing from "@/components/Pricing"; 
 import Portfolio from "@/components/Portfolio";
 import AboutAndFooter from "@/components/AboutAndFooter";
+import { getProjects } from "@/lib/project-data";
+import { whatsappHref } from "@/lib/whatsapp";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const projects = await getProjects();
   return (
     <main>
-      {/* =============================================
-           NAVIGASI (NAVBAR)
-           ============================================= */}
       <nav style={{
         position: "sticky", 
         top: 0, 
@@ -39,11 +41,12 @@ export default function Home() {
           
           <div style={{ display: "flex", alignItems: "center", gap: "28px" }}>
             <ul style={{ display: "flex", gap: "28px", listStyle: "none" }} className="nav-links-desktop">
-              <li><a href="#" className="nav-link-item">Home</a></li>
+              <li><a href="#portfolio" className="nav-link-item">Karya</a></li>
               <li><a href="#services" className="nav-link-item">Layanan</a></li>
+              <li><a href="#about" className="nav-link-item">Tentang</a></li>
             </ul>
             <a 
-              href="https://wa.me/6283194549588?text=Halo%20Sapari%2C%20saya%20mau%20konsultasi%20gratis!"
+              href={whatsappHref("Halo Kak, saya baru saja melihat portofolio website Anda. Saya tertarik untuk konsultasi / tanya-tanya mengenai pembuatan website sesuai kebutuhan saya.")}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-hire"
@@ -58,21 +61,18 @@ export default function Home() {
                 textDecoration: "none"
               }}
             >
-              Hubungi Saya
+              Ngobrol dulu
             </a>
           </div>
         </div>
       </nav>
 
-      {/* =============================================
-           HERO SECTION
-           ============================================= */}
       <section className="hero" style={{ padding: "90px 0 70px" }}>
         <div style={{ maxWidth: "960px", margin: "0 auto", padding: "0 24px" }}>
           
           <div className="badge">
             <span className="badge-dot" />
-            Tersedia untuk Project Baru
+            Terbuka untuk obrolan dan proyek baru
           </div>
           
           <h1 style={{
@@ -81,26 +81,26 @@ export default function Home() {
             fontWeight: 800, lineHeight: 1.1,
             letterSpacing: "-2px", marginBottom: "22px"
           }}>
-            Jasa Pembuatan Website <br />
-            <span className="hero-outline-text">Profesional & Berkelas</span>
+            Saya bantu bikin web <br />
+            <span className="hero-outline-text">yang memang dibutuhkan</span>
           </h1>
           
           <p className="hero-desc">
-            Saya membantu mentransformasi bisnis Anda ke ranah digital lewat landing page cepat, 
-            e-commerce handal, dan sistem kustom yang fokus pada konversi penjualan.
+            Saya membuat website dan aplikasi praktis untuk usaha maupun kebutuhan sehari-hari.
+            Ceritakan kebutuhan Anda; kita bisa bahas idenya dan cari bentuk yang pas bersama.
           </p>
           
           <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-            <a href="#services" className="btn-primary">
-              Lihat Layanan Website
+            <a href="#portfolio" className="btn-primary">
+              Lihat karya saya
             </a>
             <a 
-             href="https://wa.me/6283194549588?text=Halo%20Sapari%2C%20saya%20mau%20diskusi%20project!"
+             href={whatsappHref("Halo Kak, saya baru saja melihat portofolio website Anda. Saya tertarik untuk konsultasi / tanya-tanya mengenai pembuatan website sesuai kebutuhan saya.")}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary"
             >
-              Konsultasi Gratis (WA)
+              Ceritakan kebutuhan Anda
             </a>
           </div>
 
@@ -120,7 +120,9 @@ export default function Home() {
        {/* =============================================
           COMPONENTS PORTFOLIO
            ============================================= */}
-      <Portfolio />
+      <Portfolio initialProjects={projects} />
+
+      <a className="whatsapp-float" href={whatsappHref("Halo Kak, saya baru saja melihat portofolio website Anda. Saya tertarik untuk konsultasi / tanya-tanya mengenai pembuatan website sesuai kebutuhan saya.")} target="_blank" rel="noopener noreferrer" aria-label="Konsultasi lewat WhatsApp">WhatsApp</a>
 
       <AboutAndFooter />
     </main>

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { whatsappHref } from "@/lib/whatsapp";
 
 const links = [
   { href: "#portfolio", label: "Portfolio" },
@@ -73,7 +74,7 @@ export default function Navbar() {
 
       {/* Tombol Hubungi WhatsApp (Diperbaiki Menggunakan CSS Class) */}
       <a
-       href="https://wa.me/6283194549588?text=Halo%20Sapari%2C%20saya%20mau%20konsultasi%20gratis!"
+       href={whatsappHref("Halo Kak, saya baru saja melihat portofolio website Anda. Saya tertarik untuk konsultasi / tanya-tanya mengenai pembuatan website sesuai kebutuhan saya.")}
 // PERBAIKAN 1: Disamakan dengan tombol konsultasi yang normal
   target="_blank"
   rel="noopener noreferrer"

@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { whatsappHref } from "@/lib/whatsapp";
 
 const stats = [
-  { num: "8+", label: "Project Live" },
-  { num: "4+", label: "Niche Dikuasai" },
-  { num: "3yr", label: "Pengalaman" },
+  { num: "8", label: "Proyek Live" },
+  { num: "4", label: "Sedang Dikembangkan" },
+  { num: "12", label: "Karya Portofolio" },
 ];
 
 export default function Hero() {
@@ -176,7 +177,7 @@ export default function Hero() {
             Lihat 11 Project Saya →
           </a>
           <a
-            href="https://wa.me/6283194549588?text=Halo%20Sapari%2C%20saya%20mau%20diskusi%20project!"
+            href={whatsappHref("Halo Kak, saya baru saja melihat portofolio website Anda. Saya tertarik untuk konsultasi / tanya-tanya mengenai pembuatan website sesuai kebutuhan saya.")}
             target="_blank" rel="noopener noreferrer"
             style={{
               background: "transparent", color: "#F1F5F9",

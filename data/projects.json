@@ -1,0 +1,116 @@
+[
+  {
+    "id": "gema-teknik",
+    "name": "Gema Teknik",
+    "description": "Membantu calon pelanggan mengenal layanan servis AC dan memperkirakan biaya sebelum menghubungi teknisi.",
+    "status": "live",
+    "mark": "GT",
+    "accent": "#38bdf8",
+    "website": "https://www.gemateknik.web.id",
+    "repository": "https://github.com/AnomSapari/gema-teknik"
+  },
+  {
+    "id": "hukum-awam",
+    "name": "Hukum Awam",
+    "description": "Tempat mencari penjelasan hukum praktis dengan bahasa sederhana agar masyarakat lebih mudah memahami topik sehari-hari.",
+    "status": "live",
+    "mark": "HA",
+    "accent": "#c084fc",
+    "website": "https://hukum-awam.vercel.app",
+    "repository": "https://github.com/AnomSapari/hukum-awam"
+  },
+  {
+    "id": "rumahku",
+    "name": "Rumahku",
+    "description": "Membantu keluarga mencatat keuangan, merencanakan menu, mengatur kebutuhan dapur, dan memantau target tabungan.",
+    "status": "live",
+    "mark": "RK",
+    "accent": "#34d399",
+    "website": "https://rumahku-source1.vercel.app",
+    "repository": "https://github.com/AnomSapari/rumahku-source1"
+  },
+  {
+    "id": "travel-jakarta",
+    "name": "Travel Jakarta",
+    "description": "Memudahkan calon penumpang melihat pilihan perjalanan dan kendaraan di Jakarta sebelum menghubungi penyedia.",
+    "status": "live",
+    "mark": "TJ",
+    "accent": "#fbbf24",
+    "website": "https://trevel-jkt.vercel.app",
+    "repository": "https://github.com/AnomSapari/trevel-jkt"
+  },
+  {
+    "id": "jasa-laundry",
+    "name": "Jasa Laundry",
+    "description": "Membantu pelanggan menemukan informasi layanan laundry dan menghubungi usaha untuk menanyakan kebutuhan cucian.",
+    "status": "live",
+    "mark": "JL",
+    "accent": "#60a5fa",
+    "website": "https://loundry-vert.vercel.app",
+    "repository": "https://github.com/AnomSapari/loundry"
+  },
+  {
+    "id": "bengkel-las",
+    "name": "Bengkel Las",
+    "description": "Memperkenalkan layanan bengkel las dan memberi calon pelanggan cara mudah untuk bertanya atau meminta penawaran.",
+    "status": "live",
+    "mark": "BL",
+    "accent": "#fb923c",
+    "website": "https://welding-lac.vercel.app",
+    "repository": "https://github.com/AnomSapari/welding"
+  },
+  {
+    "id": "fitnes",
+    "name": "Fitnes",
+    "description": "Ruang informasi kebugaran agar pengunjung dapat mengenal layanan dan menemukan informasi latihan yang tersedia.",
+    "status": "live",
+    "mark": "FN",
+    "accent": "#f472b6",
+    "website": "https://fitnes-hazel.vercel.app",
+    "repository": "https://github.com/AnomSapari/fitnes"
+  },
+  {
+    "id": "goldrock-mining",
+    "name": "Goldrock Mining",
+    "description": "Memperkenalkan layanan contract mining dan membantu calon mitra mengenal bidang kerja perusahaan.",
+    "status": "live",
+    "mark": "GM",
+    "accent": "#facc15",
+    "website": "https://goldrock.sapari.my.id",
+    "repository": "https://github.com/AnomSapari/goldrock-mining"
+  },
+  {
+    "id": "nadawajah-studio",
+    "name": "NadaWajah Studio",
+    "description": "Sedang dikembangkan untuk mengubah foto menjadi animasi wajah yang tampak bernyanyi dengan bantuan AI.",
+    "status": "development",
+    "mark": "NW",
+    "accent": "#e879f9",
+    "website": "https://singing-photo-web.vercel.app",
+    "repository": "https://github.com/AnomSapari/singing-photo-web"
+  },
+  {
+    "id": "dapur-dompet-bunda",
+    "name": "Dapur & Dompet Bunda",
+    "description": "Perencana menu dan keuangan rumah tangga yang dirancang tetap bisa dipakai secara offline.",
+    "status": "development",
+    "mark": "DB",
+    "accent": "#fb7185"
+  },
+  {
+    "id": "segar-kinclong",
+    "name": "Segar Kinclong",
+    "description": "Sedang disiapkan sebagai tempat mengenal layanan kebersihan Segar Kinclong dan menghubungi penyedia jasanya.",
+    "status": "development",
+    "mark": "SK",
+    "accent": "#2dd4bf"
+  },
+  {
+    "id": "digitalisasi-karang-taruna",
+    "name": "Digitalisasi Karang Taruna",
+    "description": "PWA komunitas untuk memudahkan Karang Taruna membagikan informasi, kegiatan, dan kabar kepada warga.",
+    "status": "development",
+    "mark": "DK",
+    "accent": "#818cf8"
+  }
+]

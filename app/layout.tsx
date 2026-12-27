@@ -17,13 +17,13 @@ const syne = Syne({
 });
 
 export const metadata: Metadata = {
-  title: "Sapari Anom | Freelance Web Developer Indonesia",
-  description: "Freelance web developer spesialis Next.js, React & Node.js. Membangun website modern, cepat, dan profesional untuk bisnis Indonesia.",
+  title: "Sapari Anom | Website dan Aplikasi Praktis",
+  description: "Saya Sapari Anom, pembuat website dan aplikasi praktis. Terbuka untuk membantu usaha dan perorangan membuat solusi web sesuai kebutuhan dan anggaran.",
   keywords: ["web developer", "freelance", "Next.js", "React", "Indonesia", "Sapari Anom"],
   authors: [{ name: "Sapari Anom" }],
   openGraph: {
-    title: "Sapari Anom | Freelance Web Developer",
-    description: "Membangun website modern yang menghasilkan untuk bisnis Indonesia.",
+    title: "Sapari Anom | Website dan Aplikasi Praktis",
+    description: "Karya web nyata, layanan yang jelas, dan obrolan awal tanpa biaya.",
     url: "https://saparianom.dev",
     siteName: "Sapari Anom Portfolio",
     locale: "id_ID",
@@ -31,8 +31,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sapari Anom | Web Developer",
-    description: "Freelance web developer — Next.js, React, Node.js",
+    title: "Sapari Anom | Website dan Aplikasi Praktis",
+    description: "Membuat website dan aplikasi sesuai kebutuhan usaha maupun perorangan.",
   },
 };
 
@@ -55,7 +55,7 @@ export default function RootLayout({
               "jobTitle": "Web Developer",
               "description": "Freelance web developer spesialis Next.js, React & Node.js.",
               "url": "https://saparianom.dev",
-              "telephone": "+6283194549588",
+              "telephone": process.env.NEXT_PUBLIC_WA_NUMBER ? `+${process.env.NEXT_PUBLIC_WA_NUMBER}` : undefined,
               "address": {
                 "@type": "PostalAddress",
                 "addressCountry": "ID"

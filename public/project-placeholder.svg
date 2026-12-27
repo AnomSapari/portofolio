@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" fill="#111827"/>
+  <rect x="40" y="38" width="880" height="464" rx="18" fill="#0D1220" stroke="#263447" stroke-width="2"/>
+  <rect x="40" y="38" width="880" height="42" rx="18" fill="#172235"/>
+  <circle cx="68" cy="59" r="6" fill="#F87171"/><circle cx="90" cy="59" r="6" fill="#FBBF24"/><circle cx="112" cy="59" r="6" fill="#34D399"/>
+  <rect x="82" y="132" width="260" height="16" rx="8" fill="#00D4FF" opacity=".8"/>
+  <rect x="82" y="172" width="460" height="34" rx="10" fill="#E2E8F0" opacity=".86"/>
+  <rect x="82" y="220" width="390" height="34" rx="10" fill="#E2E8F0" opacity=".5"/>
+  <rect x="82" y="282" width="184" height="46" rx="12" fill="#00D4FF" opacity=".8"/>
+  <rect x="82" y="392" width="796" height="1" fill="#263447"/>
+  <text x="480" y="444" fill="#94A3B8" font-family="Arial,sans-serif" font-size="20" text-anchor="middle">Screenshot landing page segera ditambahkan</text>
+</svg>
